@@ -1,46 +1,24 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './App.css'
-import Navbar from './components/Navbar'
 import Home from './components/Home'
+import Navbar from './components/Navbar'
 import Paste from './components/Paste'
 import ViewPaste from './components/ViewPaste'
 
-const router =createBrowserRouter(
-  [
-    {
-      path:"/",
-      element:
-      <div>
-        <Navbar />
-        <Home />
-      </div>
-    },
-    {
-      path:"/pastes",
-      element:
-      <div>
-        <Navbar />
-        <Paste />
-      </div>
-    },
-    {
-      path:"/pastes/:id",
-      element:
-      <div>
-        <Navbar />
-        <ViewPaste />
-      </div>
-    },
-  ]
-)
-function App() {
-  
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Navbar />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'pastes', element: <Paste /> },
+      { path: 'pastes/:id', element: <ViewPaste /> },
+    ],
+  },
+])
 
-  return (
-    <div>
-      <RouterProvider router={router}/>
-    </div>
-  )
+function App() {
+  return <RouterProvider router={router} />
 }
 
 export default App

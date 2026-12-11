@@ -16,6 +16,16 @@ A simple and efficient **Notes Saver Application** built with **React** and **Re
 - 💾 Persistent storage using `localStorage`  
 - ⚡ Fast and responsive UI  
 
+## UI Screenshots
+
+### Dashboard
+
+![Papertrail dashboard with the note editor and recent notes](./screenshots/dashboard-desktop.png)
+
+### Notes collection
+
+![Papertrail notes collection with search and note actions](./screenshots/collection-desktop.png)
+
 ---
 
 ## 🛠️ Tech Stack

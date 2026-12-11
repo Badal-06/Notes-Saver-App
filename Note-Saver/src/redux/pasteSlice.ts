@@ -5,6 +5,7 @@ interface Paste {
   _id: string;
   title: string;
   content: string;
+  createdAt?: string;
 }
 
 export interface PasteState {
@@ -35,7 +36,7 @@ export const pasteSlice = createSlice({
       const paste = action.payload;
       state.pastes.push(paste);
       localStorage.setItem("pastes",JSON.stringify(state.pastes));
-      toast("paste Created Successfully")
+      toast.success("Note saved")
     },
     updateToPastes: (state,action) => {
       const paste = action.payload
@@ -43,8 +44,8 @@ export const pasteSlice = createSlice({
 
       if (index>=0){
         state.pastes[index] = paste
-        localStorage.setItem("paste",JSON.stringify(state.pastes))
-        toast.success("Paste updated")
+        localStorage.setItem("pastes",JSON.stringify(state.pastes))
+        toast.success("Note updated")
       }
     },
     resetAllPaste: (state, action) => {
@@ -53,7 +54,6 @@ export const pasteSlice = createSlice({
     },
     removeFromPastes:(state,action) => {
       const pasteId=action.payload;
-      console.log(pasteId);
       const index =state.pastes.findIndex((item)=>item._id===pasteId);
 
       if(index>=0){
