@@ -81,6 +81,14 @@ Notes-Saver-App/
     npm run dev
     ```
 
+## Deploying to GitHub Pages
+
+1. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+2. Push changes to `main`. The workflow at `.github/workflows/deploy.yml` builds the Vite app from `Note-Saver/` and deploys its `dist/` folder.
+3. After the workflow succeeds, visit [https://badal-06.github.io/Notes-Saver-App/](https://badal-06.github.io/Notes-Saver-App/).
+
+The app uses browser-local storage, so notes are saved per browser and are not synced between devices.
+
 ---
 
 ## 📌 Future Improvements
